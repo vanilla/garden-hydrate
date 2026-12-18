@@ -9,8 +9,11 @@ namespace Garden\Hydrate\Exception;
 
 /**
  * An exception for when a middleware that hasn't been registered is requested.
+ *
+ * @psalm-suppress UnusedClass
+ * Public API consumed downstream by type name; not referenced directly in this package.
  */
-class MiddlewareNotFoundException extends HydrateException {
+final class MiddlewareNotFoundException extends HydrateException {
     /**
      * MiddlewareNotFoundException constructor.
      * @param string $message

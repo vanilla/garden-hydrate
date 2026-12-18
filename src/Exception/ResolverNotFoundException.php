@@ -9,8 +9,11 @@ namespace Garden\Hydrate\Exception;
 
 /**
  * An exception that is thrown when a resolver hasn't been registered.
+ *
+ * @psalm-suppress UnusedClass
+ * Public API consumed downstream by type name; not referenced directly in this package.
  */
-class ResolverNotFoundException extends HydrateException {
+final class ResolverNotFoundException extends HydrateException {
     /**
      * ResolverNotFoundException constructor.
      * @param string $message

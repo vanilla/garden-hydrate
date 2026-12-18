@@ -35,12 +35,18 @@ interface MiddlewareInterface {
      * Get the type of the resolver.
      *
      * @return string
+     *
+     * @psalm-suppress PossiblyUnusedMethod
+     * Public API for downstream consumers; not called within this package.
      */
     public function getType(): string;
 
 
     /**
      * @return Schema|null
+     *
+     * @psalm-suppress PossiblyUnusedMethod
+     * Public API for downstream consumers; not called within this package.
      */
     public function getSchema(): ?Schema;
 }

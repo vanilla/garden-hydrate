@@ -13,10 +13,13 @@ use ReflectionMethod;
 
 /**
  * A data resolver that will calls a function with named parameters.
+ *
+ * @psalm-suppress UnusedClass
+ * Public API consumed downstream by type name; not referenced directly in this package.
  */
-class FunctionResolver extends AbstractDataResolver {
+final class FunctionResolver extends AbstractDataResolver {
 
-    public const TYPE = "function";
+    public const string TYPE = "function";
 
     /**
      * @var callable The function that is invoked for the resolver.
@@ -149,6 +152,7 @@ class FunctionResolver extends AbstractDataResolver {
     /**
      * {@inheritDoc}
      */
+    #[\Override]
     protected function resolveInternal(array $data, array $params) {
         $args = [];
         foreach ($this->paramNames as $paramName) {
@@ -170,6 +174,7 @@ class FunctionResolver extends AbstractDataResolver {
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getType(): string {
         return $this->resolverType;
     }

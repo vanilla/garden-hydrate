@@ -14,13 +14,19 @@ use Garden\Schema\Schema;
 
 /**
  * A resolver that allows for a literal value.
+ *
+ * @psalm-suppress UnusedClass
+ * Public API consumed downstream by type name; not referenced directly in this package.
  */
-class LiteralResolver extends AbstractDataResolver {
+final class LiteralResolver extends AbstractDataResolver {
 
-    public const TYPE = "literal";
+    public const string TYPE = "literal";
 
     /**
      * LiteralResolver constructor.
+     *
+     * @psalm-suppress PossiblyUnusedMethod
+     * Public API for downstream consumers; not called within this package.
      */
     public function __construct() {
         $this->schema = new Schema([
@@ -44,6 +50,7 @@ class LiteralResolver extends AbstractDataResolver {
      * @param array $params
      * @return mixed
      */
+    #[\Override]
     public function resolveInternal(array $data, array $params) {
         return $data['data'];
     }
@@ -51,6 +58,7 @@ class LiteralResolver extends AbstractDataResolver {
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getType(): string {
         return self::TYPE;
     }

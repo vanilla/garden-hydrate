@@ -11,10 +11,13 @@ use Garden\Schema\Schema;
 
 /**
  * A data resolver that calls `sprintf()`.
+ *
+ * @psalm-suppress UnusedClass
+ * Public API consumed downstream by type name; not referenced directly in this package.
  */
-class SprintfResolver extends AbstractDataResolver {
+final class SprintfResolver extends AbstractDataResolver {
 
-    public const TYPE = "sprintf";
+    public const string TYPE = "sprintf";
 
     /**
      * SprintfResolver constructor.
@@ -40,6 +43,7 @@ class SprintfResolver extends AbstractDataResolver {
     /**
      * {@inheritDoc}
      */
+    #[\Override]
     protected function resolveInternal(array $data, array $params) {
         $args = $data['args'] ?? [];
         $result = sprintf($data['format'], ...$args);
@@ -49,6 +53,7 @@ class SprintfResolver extends AbstractDataResolver {
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getType(): string {
         return self::TYPE;
     }

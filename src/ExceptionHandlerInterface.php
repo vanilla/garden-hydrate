@@ -20,6 +20,9 @@ interface ExceptionHandlerInterface {
      * @param array $data The data that was being hydrated.
      * @param array $params The additional parameters passed when hydrating.
      * @return mixed
+     *
+     * @psalm-suppress PossiblyUnusedMethod
+     * Public API for downstream consumers; not called within this package.
      */
     public function handleException(\Throwable $ex, array $data, array $params);
 }

@@ -22,6 +22,9 @@ final class ParamResolver extends AbstractDataResolver {
 
     /**
      * ParamResolver constructor.
+     *
+     * @psalm-suppress PossiblyUnusedMethod
+     * Public API for downstream consumers; not called within this package.
      */
     public function __construct() {
         $this->schema = new Schema([
@@ -48,6 +51,9 @@ final class ParamResolver extends AbstractDataResolver {
      * Set valid parameter names.
      *
      * @param string[] $paramNames
+     *
+     * @psalm-suppress PossiblyUnusedMethod
+     * Public API for downstream consumers; not called within this package.
      */
     public function setParamNames(array $paramNames) {
         if ($this->schema !== null) {
@@ -58,6 +64,7 @@ final class ParamResolver extends AbstractDataResolver {
     /**
      * {@inheritDoc}
      */
+    #[\Override]
     public function resolveInternal(array $data, array $params) {
         $ref = $data['ref'];
         $default = $data['default'] ?? null;
@@ -69,6 +76,7 @@ final class ParamResolver extends AbstractDataResolver {
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getType(): string {
         return self::TYPE;
     }

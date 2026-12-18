@@ -27,6 +27,7 @@ abstract class AbstractMiddleware implements MiddlewareInterface {
      *
      * @return mixed
      */
+    #[\Override]
     public function process(array $nodeData, array $hydrateParams, DataResolverInterface $next) {
         $middlewareParams = $this->getMiddlewareParams($nodeData);
         if ($middlewareParams === null) {
@@ -60,6 +61,7 @@ abstract class AbstractMiddleware implements MiddlewareInterface {
     /**
      * {@inheritDoc}
      */
+    #[\Override]
     public function validateParams(array $middlewareParams): array {
         $schema = $this->getSchema();
         if ($schema !== null) {

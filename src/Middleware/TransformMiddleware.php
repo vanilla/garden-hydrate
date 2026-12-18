@@ -14,12 +14,16 @@ use Garden\Schema\Schema;
 
 /**
  * Middleware that transforms the data after it has been resolved.
+ *
+ * @psalm-suppress UnusedClass
+ * Public API consumed downstream by type name; not referenced directly in this package.
  */
-class TransformMiddleware extends AbstractMiddleware {
+final class TransformMiddleware extends AbstractMiddleware {
 
     /**
      * @inheritdoc
      */
+    #[\Override]
     protected function processInternal(array $nodeData, array $middlewareParams, array $hydrateParams, DataResolverInterface $next) {
         $resolvedData = $next->resolve($nodeData, $hydrateParams);
         $jsontSpec = $middlewareParams['jsont'];
@@ -33,6 +37,7 @@ class TransformMiddleware extends AbstractMiddleware {
      *
      * @return Schema
      */
+    #[\Override]
     public function getSchema(): Schema {
         $schema = new Schema([
             'type' => 'object',
@@ -54,6 +59,7 @@ class TransformMiddleware extends AbstractMiddleware {
     /**
      * @inheritdoc
      */
+    #[\Override]
     public function getType(): string {
         return "transform";
     }
