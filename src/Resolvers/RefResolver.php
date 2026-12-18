@@ -14,6 +14,9 @@ use Garden\Schema\Schema;
 
 /**
  * A resolver that can reference the entire data array.
+ *
+ * @psalm-suppress UnusedClass
+ * Public API consumed downstream by type name; not referenced directly in this package.
  */
 final class RefResolver extends AbstractDataResolver {
 
@@ -47,6 +50,7 @@ final class RefResolver extends AbstractDataResolver {
     /**
      * {@inheritDoc}
      */
+    #[\Override]
     public function resolveInternal(array $data, array $params) {
         $ref = $data['ref'];
         $default = $data['default'] ?? null;
@@ -58,6 +62,7 @@ final class RefResolver extends AbstractDataResolver {
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getType(): string {
         return self::TYPE;
     }

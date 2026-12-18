@@ -14,14 +14,18 @@ use Garden\Schema\Schema;
 /**
  * Class for generating a schema out of a group of resolvers.
  */
-class JsonSchemaGenerator {
+final class JsonSchemaGenerator {
 
-    public const SCHEMA_DRAFT_7_URL = "http://json-schema.org/draft-07/schema";
+    public const string SCHEMA_DRAFT_7_URL = "http://json-schema.org/draft-07/schema";
 
     /** @var string The definition key used for the combined resolver types. */
     public const ROOT_HYDRATE_GROUP = 'resolver';
 
     /** @var AbstractDataResolver[] */
+    /**
+     * @psalm-suppress UnusedProperty
+     * Public-facing state for downstream consumers; not read within this package.
+     */
     private $resolvers;
 
     /**
@@ -29,12 +33,18 @@ class JsonSchemaGenerator {
      * Why these and not just array_keys($referencesByType)?
      * We need to know all possible types in order to generate any reference.
      * @var string[]
+     *
+     * @psalm-suppress UnusedProperty
+     * Public-facing state for downstream consumers; not read within this package.
      */
     private $allTypes = [];
 
     /**
      * Store all the JSON schema references by their resolver type.
      * @var array[]
+     *
+     * @psalm-suppress UnusedProperty
+     * Public-facing state for downstream consumers; not read within this package.
      */
     private $referencesByType = [];
 
@@ -42,12 +52,19 @@ class JsonSchemaGenerator {
      * Keep a mapping of all resolver groups to the types in them.
      *
      * @var array[]
+     *
+     * @psalm-suppress UnusedProperty
+     * Public-facing state for downstream consumers; not read within this package.
      */
     private $typesByGroup = [
         self::ROOT_HYDRATE_GROUP => [],
     ];
 
     /* @var DataHydrator */
+    /**
+     * @psalm-suppress UnusedProperty
+     * Public-facing state for downstream consumers; not read within this package.
+     */
     private $dataHydrator;
 
     /**
@@ -55,6 +72,9 @@ class JsonSchemaGenerator {
      *
      * @param AbstractDataResolver[] $resolvers
      * @param DataHydrator $dataHydrator
+     *
+     * @psalm-suppress PossiblyUnusedMethod
+     * Public API for downstream consumers; not called within this package.
      */
     public function __construct(array $resolvers, DataHydrator $dataHydrator) {
         $this->resolvers = $resolvers;
@@ -81,6 +101,9 @@ class JsonSchemaGenerator {
 
     /**
      * @return array[]
+     *
+     * @psalm-suppress PossiblyUnusedMethod
+     * Public API for downstream consumers; not called within this package.
      */
     public function getTypesByGroup(): array {
         return $this->typesByGroup;
@@ -90,6 +113,9 @@ class JsonSchemaGenerator {
      * Get a schema with all resolver definitions and with allowing any structure of resolvers.
      *
      * @return Schema
+     *
+     * @psalm-suppress PossiblyUnusedMethod
+     * Public API for downstream consumers; not called within this package.
      */
     public function getDefaultSchema(): Schema {
         $schema = new Schema(self::getDefReference());
@@ -103,6 +129,9 @@ class JsonSchemaGenerator {
      * @param Schema $schema The schema to decorate.
      *
      * @return Schema
+     *
+     * @psalm-suppress PossiblyUnusedMethod
+     * Public API for downstream consumers; not called within this package.
      */
     public function decorateSchema(Schema $schema): Schema {
         $schema->setField('$schema', self::SCHEMA_DRAFT_7_URL);
@@ -114,6 +143,9 @@ class JsonSchemaGenerator {
      * Create an array of all resolver definitions to be used as a references.
      *
      * @return array
+     *
+     * @psalm-suppress UnusedMethod
+     * Public API for downstream consumers; not called within this package.
      */
     private function createCombinedDefsArray(): array {
         $defs = [];
@@ -169,6 +201,9 @@ class JsonSchemaGenerator {
      * Store the mappings of the type, group, and schema.
      *
      * @param AbstractDataResolver $resolver
+     *
+     * @psalm-suppress UnusedMethod
+     * Public API for downstream consumers; not called within this package.
      */
     private function applyResolverAsReference(AbstractDataResolver $resolver) {
         $type = $resolver->getType();
@@ -183,6 +218,9 @@ class JsonSchemaGenerator {
      *
      * @param string $type
      * @param string $group
+     *
+     * @psalm-suppress UnusedMethod
+     * Public API for downstream consumers; not called within this package.
      */
     private function pushTypeAndGroup(string $type, string $group) {
         $this->typesByGroup[$group] = array_unique(array_merge(

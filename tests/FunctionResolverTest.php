@@ -49,8 +49,8 @@ class FunctionResolverTest extends TestCase {
      * @param mixed $f
      * @param mixed $a
      * @param string $exception
-     * @dataProvider provideTypeHindTests
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('provideTypeHindTests')]
     public function testTypeHints($s, $b, $i, $f, $a, string $exception = ''): void {
         $resolver = new FunctionResolver(function (string $s, bool $b, int $i, float $f, array $a) {
             return 'foo';
@@ -68,7 +68,7 @@ class FunctionResolverTest extends TestCase {
      *
      * @return array
      */
-    public function provideTypeHindTests(): array {
+    public static function provideTypeHindTests(): array {
         $c = ['s', true, 123, 12.3, [1, 2, 4]];
 
         $r = [

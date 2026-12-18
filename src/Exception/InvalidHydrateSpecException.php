@@ -10,7 +10,7 @@ namespace Garden\Hydrate\Exception;
 /**
  * An exception for when a middleware that hasn't been registered is requested.
  */
-class InvalidHydrateSpecException extends HydrateException {
+final class InvalidHydrateSpecException extends HydrateException {
     /**
      * MiddlewareNotFoundException constructor.
      * @param string $message

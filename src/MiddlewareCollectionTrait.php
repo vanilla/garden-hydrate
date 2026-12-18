@@ -20,6 +20,9 @@ trait MiddlewareCollectionTrait {
 
     /**
      * @param AbstractMiddleware $middleware
+     *
+     * @psalm-suppress PossiblyUnusedMethod
+     * Public API for downstream consumers; not called within this package.
      */
     public function addMiddleware(AbstractMiddleware $middleware): void {
         $this->middlewares[] = $middleware;
@@ -30,6 +33,9 @@ trait MiddlewareCollectionTrait {
      *
      * @param class-string|AbstractMiddleware $middleware The class name of a middleware or a specific instance to look up.
      * @return bool
+     *
+     * @psalm-suppress PossiblyUnusedMethod
+     * Public API for downstream consumers; not called within this package.
      */
     public function hasMiddleware($middleware): bool {
         foreach ($this->middlewares as $m) {
@@ -49,6 +55,9 @@ trait MiddlewareCollectionTrait {
      * @param array $params Hyrdration parameters.
      * @param DataResolverInterface $next
      * @return mixed
+     *
+     * @psalm-suppress PossiblyUnusedMethod
+     * Public API for downstream consumers; not called within this package.
      */
     public function process(array $data, array $params, DataResolverInterface $next) {
         $resolver = DataHydrator::makeMiddlewareResolver($this->middlewares, $next);

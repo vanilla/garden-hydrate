@@ -13,12 +13,15 @@ use Garden\Schema\Schema;
 
 /**
  * A schema that allows any subfields to be recursively hydrated.
+ *
+ * @psalm-suppress UnusedClass
+ * Public API consumed downstream by type name; not referenced directly in this package.
  */
-class HydrateableSchema extends Schema {
+final class HydrateableSchema extends Schema {
 
-    public const X_NO_HYDRATE = 'x-no-hydrate';
-    public const X_FORCE_HYDRATE_ITEMS = 'x-force-hydrate-items';
-    public const X_HYDRATE_GROUP = 'x-hydrate-group';
+    public const string X_NO_HYDRATE = 'x-no-hydrate';
+    public const string X_FORCE_HYDRATE_ITEMS = 'x-force-hydrate-items';
+    public const string X_HYDRATE_GROUP = 'x-hydrate-group';
 
     /** @var string[] All built-in schema types in JSON schema. */
     public const ALL_SCHEMA_TYPES = [
@@ -40,7 +43,7 @@ class HydrateableSchema extends Schema {
     ];
 
 
-    public const ANY_OBJECT_SCHEMA_ARRAY = [
+    public const array ANY_OBJECT_SCHEMA_ARRAY = [
         'type' => 'object',
         'additionalProperties' => true,
     ];
@@ -84,6 +87,7 @@ class HydrateableSchema extends Schema {
      * @inheritdoc
      * @psalm-suppress LessSpecificReturnStatement
      */
+    #[\Override]
     public static function parse(array $arr, ...$args) {
         // We can't use parse directly because $schema is private and we can't modify it in a subclass after being instantiated.
         $parsed = Schema::parse($arr);

@@ -26,6 +26,9 @@ interface DataResolverInterface {
      * Get the type of the resolver.
      *
      * @return string
+     *
+     * @psalm-suppress PossiblyUnusedMethod
+     * Public API for downstream consumers; not called within this package.
      */
     public function getType(): string;
 }

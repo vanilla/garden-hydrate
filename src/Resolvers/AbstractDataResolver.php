@@ -22,6 +22,7 @@ abstract class AbstractDataResolver implements ValidatableResolverInterface {
     /**
      * {@inheritDoc}
      */
+    #[\Override]
     public function validate(array $data): array {
         $schema = $this->getSchema();
         if ($schema !== null) {
@@ -34,6 +35,7 @@ abstract class AbstractDataResolver implements ValidatableResolverInterface {
     /**
      * {@inheritDoc}
      */
+    #[\Override]
     final public function resolve(array $data, array $params = []) {
         $result = $this->validate($data);
         $result = $this->resolveInternal($result, $params);
@@ -64,6 +66,9 @@ abstract class AbstractDataResolver implements ValidatableResolverInterface {
      * Only resolvers that return that given type would be allowed on that particular property (as opposed to any resolver at all).
      *
      * @return string[]
+     *
+     * @psalm-suppress PossiblyUnusedMethod
+     * Public API for downstream consumers; not called within this package.
      */
     public function getHydrateGroups(): array {
         return [];

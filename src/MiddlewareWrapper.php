@@ -11,8 +11,11 @@ namespace Garden\Hydrate;
  * A wrapper for middleware that turns it into a data resolver.
  *
  * This class is used internally so that middleware can be properly chained.
+ *
+ * @psalm-suppress UnusedClass
+ * Public API consumed downstream by type name; not referenced directly in this package.
  */
-class MiddlewareWrapper implements DataResolverInterface {
+final class MiddlewareWrapper implements DataResolverInterface {
     /**
      * @var MiddlewareInterface
      */
@@ -48,6 +51,7 @@ class MiddlewareWrapper implements DataResolverInterface {
      * @param array $params
      * @return mixed
      */
+    #[\Override]
     public function resolve(array $data, array $params = []) {
         $allParams = array_replace($params, [DataHydrator::KEY_MIDDLEWARE => $this->params]);
 
@@ -58,6 +62,7 @@ class MiddlewareWrapper implements DataResolverInterface {
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getType(): string {
         return 'middlewareWrapper';
     }
