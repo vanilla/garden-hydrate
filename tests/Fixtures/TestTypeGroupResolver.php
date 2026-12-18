@@ -27,7 +27,7 @@ class TestTypeGroupResolver extends AbstractDataResolver {
      * @param string $type
      * @param string[]|null $hydrateGroups
      */
-    public function __construct(string $type, array $hydrateGroups = null) {
+    public function __construct(string $type, ?array $hydrateGroups = null) {
         $this->type = $type;
         $this->hydrateGroups = $hydrateGroups;
     }

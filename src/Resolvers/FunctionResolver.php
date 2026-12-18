@@ -42,7 +42,7 @@ class FunctionResolver extends AbstractDataResolver {
      * @param callable $function The function that will resolve the data.
      * @param string|null $resolverType A name to use as the resolver type. If left empty one will be generated.
      */
-    public function __construct(callable $function, string $resolverType = null) {
+    public function __construct(callable $function, ?string $resolverType = null) {
         $this->function = $function;
         $func = $this->createReflectionFunction($function);
         $this->resolverType = $resolverType ?? $func->getName();

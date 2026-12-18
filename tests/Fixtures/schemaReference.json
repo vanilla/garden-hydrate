@@ -222,7 +222,8 @@
                                 "number",
                                 "array",
                                 "object"
-                            ]
+                            ],
+                            "nullable": true
                         },
                         {
                             "$ref": "#\/$defs\/resolver"
@@ -238,7 +239,8 @@
                                 "number",
                                 "array",
                                 "object"
-                            ]
+                            ],
+                            "nullable": true
                         },
                         {
                             "$ref": "#\/$defs\/resolver"
